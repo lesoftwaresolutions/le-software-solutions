@@ -33,7 +33,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-0.5">
+          <div className="hidden lg:flex items-center gap-0.5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -50,7 +50,7 @@ export default function Navbar() {
           </div>
 
           {/* Get Started */}
-          <div className="hidden md:block shrink-0">
+          <div className="hidden lg:block shrink-0">
             <Link
               href="/contact"
               className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-500 transition-colors duration-150 shadow"
@@ -62,7 +62,7 @@ export default function Navbar() {
           {/* Hamburger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden p-2 rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+            className="lg:hidden p-2 rounded-md text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
             aria-label="Toggle menu"
           >
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -77,7 +77,7 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="md:hidden border-t border-slate-800 py-2">
+          <div className="lg:hidden border-t border-slate-800 py-2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
