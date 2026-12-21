@@ -548,7 +548,7 @@ export default function Pricing() {
                   <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
                   Coming Soon
                 </span>
-                <p className="text-sm text-gray-500">A new LEHR product from LE Software Solutions.</p>
+                <p className="text-sm text-gray-600 md:text-right">An easy accounts app for SMEs — effortless accounting in your pocket.</p>
               </div>
             </div>
           </div>
