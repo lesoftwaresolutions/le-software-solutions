@@ -5,7 +5,7 @@ const LEHRS_URL = "https://www.lehrs.co.uk/";
 
 const SEO_TITLE = "Pricing | Affordable Web Design & SEO UK | LE Software Solutions";
 const SEO_DESCRIPTION =
-  "Transparent, affordable pricing for UK small businesses: websites from £149, SEO from £69/month, branding, analytics, integrations and IT support for SMEs.";
+  "Affordable, transparent pricing for UK small businesses: websites from £149, local SEO from £69/month, branding, analytics and IT solutions for SMEs.";
 const CANONICAL_URL = "https://www.lesoftwaresolutions.com/pricing";
 
 type Billing = "One-off" | "Per month" | "Per hour";
@@ -196,7 +196,7 @@ const faqs = [
   },
   {
     q: "Is there a setup fee?",
-    a: "There are no hidden setup fees. The price you see is what you pay.",
+    a: "There are no hidden setup fees. Prices marked \"From\" are starting prices, and Google Ads ad spend is paid separately.",
   },
   {
     q: "Do you offer custom quotes?",
@@ -263,7 +263,15 @@ function usePageSeo() {
         group.services.map((service) => ({
           "@type": "Offer",
           priceCurrency: "GBP",
-          price: service.price.replace("£", ""),
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            priceCurrency: "GBP",
+            ...(service.from
+              ? { minPrice: service.price.replace("£", "") }
+              : { price: service.price.replace("£", "") }),
+            ...(service.billing === "Per month" ? { unitText: "MONTH" } : {}),
+            ...(service.billing === "Per hour" ? { unitText: "HOUR" } : {}),
+          },
           itemOffered: { "@type": "Service", name: service.name, description: service.description },
         })),
       ),
@@ -292,7 +300,7 @@ export default function Pricing() {
           </h1>
           <p className="text-gray-300 mt-4 max-w-2xl mx-auto">
             Clear, transparent introductory prices for UK SMEs and startups — from small business website design and
-            affordable SEO to branding, analytics and IT support. No complicated packages.
+            affordable SEO to branding, analytics and IT solutions. No complicated packages.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
@@ -365,6 +373,7 @@ export default function Pricing() {
                         {service.note && <p className="text-xs text-gray-500 mt-2">{service.note}</p>}
                         <Link
                           href="/contact"
+                          aria-label={`Get started with ${service.name}`}
                           className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700"
                         >
                           Get Started
